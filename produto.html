@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Produto | Black Natal</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<!-- SEO BÁSICO -->
+<meta name="description" content="Compre produtos com entrega rápida, preço promocional e garantia.">
+<meta name="robots" content="index, follow">
+
+<!-- OPEN GRAPH -->
+<meta property="og:type" content="product">
+<meta property="og:title" content="Produto | Black Natal">
+<meta property="og:description" content="Confira este produto com ótimo preço e compra segura.">
+<meta property="og:image" content="">
+<meta property="og:site_name" content="Black Natal">
+
+<!-- RICH SNIPPETS -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Product",
+  "name": "",
+  "image": "",
+  "description": "Produto com excelente avaliação, envio rápido e garantia.",
+  "brand": {
+    "@type": "Brand",
+    "name": "Black Natal"
+  },
+  "aggregateRating": {
+    "@type": "AggregateRating",
+    "ratingValue": "4.9",
+    "reviewCount": "935"
+  },
+  "offers": {
+    "@type": "Offer",
+    "priceCurrency": "BRL",
+    "price": "0.00",
+    "availability": "https://schema.org/InStock",
+    "seller": {
+      "@type": "Organization",
+      "name": "Black Natal"
+    }
+  }
+}
+</script>
+
+<style>
+body{
+  margin:0;
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
+  background:#f9fafb;
+  color:#111827;
+}
+header{
+  padding:16px;
+  text-align:center;
+  font-size:20px;
+  font-weight:600;
+  background:#fff;
+  border-bottom:1px solid #e5e7eb;
+}
+.container{
+  max-width:480px;
+  margin:auto;
+  padding:16px;
+}
+.produto-img{
+  width:100%;
+  border-radius:14px;
+}
+.nome-produto{
+  font-size:20px;
+  font-weight:600;
+  margin:14px 0 6px;
+  text-align:center;
+}
+.preco-produto{
+  font-size:18px;
+  font-weight:600;
+  text-align:center;
+  margin-bottom:8px;
+  color:#dc2626;
+}
+.frete{
+  font-size:13px;
+  color:#16a34a;
+  text-align:center;
+  margin-bottom:16px;
+}
+.btn{
+  width:100%;
+  padding:14px;
+  border-radius:12px;
+  border:none;
+  font-size:16px;
+  font-weight:600;
+  cursor:pointer;
+}
+.comprar{
+  background:#dc2626;
+  color:#fff;
+  margin-bottom:10px;
+}
+.carrinho{
+  background:#fee2e2;
+  color:#991b1b;
+  border:1px solid #fecaca;
+}
+.avaliacoes-produto{
+  margin-top:26px;
+  padding:20px;
+  border-radius:14px;
+  background:#fff;
+  border:1px solid #e5e7eb;
+}
+.avaliacoes-produto h3{
+  font-size:18px;
+  margin-bottom:14px;
+}
+.resumo-avaliacoes{
+  display:flex;
+  gap:24px;
+}
+.nota{
+  font-size:42px;
+  font-weight:700;
+  color:#2563eb;
+}
+.estrelas{
+  color:#2563eb;
+  font-size:18px;
+}
+small{color:#6b7280;}
+.barras{flex:1;}
+.barras div{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  font-size:13px;
+  margin-bottom:6px;
+}
+.barra{
+  flex:1;
+  height:6px;
+  background:#e5e7eb;
+  border-radius:8px;
+  overflow:hidden;
+}
+.barra span{
+  display:block;
+  height:100%;
+  background:#374151;
+}
+.criterios{
+  margin-top:18px;
+}
+.criterios div{
+  display:flex;
+  justify-content:space-between;
+  font-size:14px;
+  margin-bottom:6px;
+}
+.descricao{
+  margin-top:24px;
+  padding:20px;
+  background:#fff;
+  border-radius:14px;
+  border:1px solid #e5e7eb;
+}
+.descricao h3{margin-bottom:10px;}
+.descricao p{
+  color:#4b5563;
+  line-height:1.6;
+}
+.descricao-curta{
+  max-height:150px;
+  overflow:hidden;
+}
+.ver-mais{
+  margin-top:10px;
+  color:#2563eb;
+  font-weight:500;
+  cursor:pointer;
+  display:inline-block;
+}
+.alerta{
+  margin:24px 0;
+  padding:16px;
+  font-size:13px;
+  background:#f0fdf4;
+  border:1px solid #bbf7d0;
+  color:#166534;
+  border-radius:12px;
+  text-align:center;
+}
+</style>
+</head>
+
+<body>
+
+<header>Produto</header>
+
+<div class="container">
+
+  <img id="imgProduto" class="produto-img">
+
+  <div id="nomeProduto" class="nome-produto"></div>
+
+  <div id="precoProduto" class="preco-produto"></div>
+
+  <div class="frete">🚚 Frete grátis para todo o Brasil</div>
+
+  <button class="btn comprar" onclick="comprarAgora()">Comprar agora</button>
+  <button class="btn carrinho" onclick="adicionarCarrinho()">Adicionar ao carrinho</button>
+
+  <!-- Avaliações -->
+  <section class="avaliacoes-produto">
+    <h3>Opiniões do produto</h3>
+
+    <div class="resumo-avaliacoes">
+      <div>
+        <div class="nota">4.9</div>
+        <div class="estrelas">★★★★★</div>
+        <small>935 avaliações</small>
+      </div>
+
+      <div class="barras">
+        <div><span>5★</span><div class="barra"><span style="width:90%"></span></div></div>
+        <div><span>4★</span><div class="barra"><span style="width:7%"></span></div></div>
+        <div><span>3★</span><div class="barra"><span style="width:2%"></span></div></div>
+        <div><span>2★</span><div class="barra"><span style="width:1%"></span></div></div>
+        <div><span>1★</span><div class="barra"><span style="width:1%"></span></div></div>
+      </div>
+    </div>
+
+    <div class="criterios">
+      <div><span>Confortável</span><span>★★★★☆</span></div>
+      <div><span>Qualidade dos materiais</span><span>★★★★☆</span></div>
+      <div><span>Custo-benefício</span><span>★★★★☆</span></div>
+      <div><span>Design e acabamento</span><span>★★★★☆</span></div>
+    </div>
+  </section>
+
+  <!-- Descrição -->
+  <section class="descricao">
+    <h3>Descrição</h3>
+    <div id="textoDescricao" class="descricao-curta"></div>
+    <span class="ver-mais" onclick="toggleDescricao()">Ver descrição completa ⌄</span>
+  </section>
+
+  <div class="alerta">
+    🔒 Compra segura • Garantia de satisfação • Devolução grátis
+  </div>
+
+</div>
+
+<script>
+const produto = JSON.parse(localStorage.getItem('produtoSelecionado'));
+
+if(!produto){
+  document.getElementById("nomeProduto").innerText="Produto não encontrado";
+  document.getElementById("textoDescricao").innerHTML="<p>Produto indisponível no momento.</p>";
+}else{
+  document.getElementById("nomeProduto").innerText=produto.nome;
+  document.getElementById("imgProduto").src=produto.img;
+
+  const preco = Number(produto.preco);
+  document.getElementById("precoProduto").innerText =
+    "R$ " + preco.toLocaleString("pt-BR",{minimumFractionDigits:2});
+
+  document.getElementById("textoDescricao").innerHTML =
+    gerarDescricao(produto.nome);
+
+  // SEO DINÂMICO
+  document.title = produto.nome + " | Black Natal";
+  document.querySelector('meta[name="description"]').setAttribute("content","Compre "+produto.nome+" com entrega rápida e garantia.");
+  document.querySelector('meta[property="og:title"]').setAttribute("content",produto.nome);
+  document.querySelector('meta[property="og:image"]').setAttribute("content",produto.img);
+
+  document.querySelector('script[type="application/ld+json"]').textContent =
+    JSON.stringify({
+      "@context":"https://schema.org",
+      "@type":"Product",
+      "name":produto.nome,
+      "image":produto.img,
+      "description":"Produto com excelente avaliação, envio rápido e garantia.",
+      "brand":{"@type":"Brand","name":"Black Natal"},
+      "aggregateRating":{"@type":"AggregateRating","ratingValue":"4.9","reviewCount":"935"},
+      "offers":{"@type":"Offer","priceCurrency":"BRL","price":produto.preco,"availability":"https://schema.org/InStock"}
+    });
+}
+
+function gerarDescricao(nome){
+  const n = nome.toLowerCase();
+  // Smartphones
+  if(n.includes("iphone 16"))
+    return `<p><strong>Apple iPhone 16 (128 GB)</strong></p>
+            <p>Experimente desempenho incomparável com o processador A17 Bionic, tela Super Retina XDR e câmera de 48MP para fotos profissionais. Armazenamento interno de 128GB e design elegante em alumínio e vidro.</p>`;
+  if(n.includes("iphone 16 pro"))
+    return `<p><strong>Apple iPhone 16 Pro</strong></p>
+            <p>O iPhone 16 Pro oferece tecnologia de ponta: câmera tripla com LiDAR, tela ProMotion 120Hz e chip A17 Pro. Ideal para produtividade, fotografia e jogos exigentes.</p>`;
+  if(n.includes("samsung galaxy s25 ultra"))
+    return `<p><strong>Samsung Galaxy S25 Ultra (256 GB)</strong></p>
+            <p>Smartphone premium com tela Dynamic AMOLED 2X, câmera quádrupla de alta resolução e bateria duradoura. Armazenamento de 256GB, ideal para multitarefas e fotos profissionais.</p>`;
+  if(n.includes("google pixel 9 pro"))
+    return `<p><strong>Google Pixel 9 Pro XL</strong></p>
+            <p>Design sofisticado com câmera avançada de IA, Android puro e atualizações garantidas. Armazenamento de 256GB e desempenho rápido para aplicativos e jogos.</p>`;
+  if(n.includes("oppo reno 14"))
+    return `<p><strong>OPPO Reno 14 5G</strong></p>
+            <p>Smartphone 5G elegante com tela AMOLED, carregamento super-rápido e câmera quádrupla de alta qualidade. Ideal para quem busca desempenho e estilo.</p>`;
+  // Fones de ouvido / áudio
+  if(n.includes("airpods pro"))
+    return `<p><strong>Apple AirPods Pro (2ª Geração)</strong></p>
+            <p>Fones sem fio com cancelamento ativo de ruído, áudio espacial e até 6h de reprodução contínua. Ajuste confortável e carregamento rápido pelo estojo.</p>`;
+  if(n.includes("sony wf-1000xm5"))
+    return `<p><strong>Sony WF-1000XM5 Earbuds</strong></p>
+            <p>Fones de ouvido premium com cancelamento de ruído líder de mercado, som cristalino e autonomia de até 8h. Compactos, perfeitos para viagens e trabalho.</p>`;
+  if(n.includes("tagry"))
+    return `<p><strong>TAGRY Bluetooth Headphones (TWS)</strong></p>
+            <p>Fones TWS com som balanceado, bateria duradoura e conexão estável via Bluetooth. Ótimo custo-benefício para uso diário.</p>`;
+  if(n.includes("bmani"))
+    return `<p><strong>bmani Ear Buds Wireless</strong></p>
+            <p>Fones leves e ergonômicos com som claro e conexão rápida. Ideal para chamadas e música no dia a dia.</p>`;
+  // Acessórios
+  if(n.includes("anker nano"))
+    return `<p><strong>Anker Nano Power Bank 5000mAh</strong></p>
+            <p>Carregador portátil compacto de 5000mAh, carregamento rápido e seguro para smartphones e dispositivos USB. Leve e fácil de transportar.</p>`;
+  // Relógios
+  if(n.includes("apple watch series 10"))
+    return `<p><strong>Apple Watch Series 10</strong></p>
+            <p>Smartwatch com monitoramento de saúde completo, GPS integrado e notificações inteligentes. Ideal para estilo de vida ativo e conectado.</p>`;
+  if(n.includes("samsung galaxy watch 7"))
+    return `<p><strong>Samsung Galaxy Watch 7</strong></p>
+            <p>Relógio inteligente com tela AMOLED, monitor de frequência cardíaca e resistência à água. Ótimo para esportes e uso diário.</p>`;
+  if(n.includes("google pixel watch"))
+    return `<p><strong>Google Pixel Watch 3</strong></p>
+            <p>Design elegante com integração total ao Android, rastreamento de saúde avançado e notificações inteligentes em tempo real.</p>`;
+  if(n.includes("haylou solar pro"))
+    return `<p><strong>Smartwatch Haylou Solar Pro</strong></p>
+            <p>Relógio acessível com monitor de batimentos, contagem de passos e notificações. Ideal para iniciantes em smartwatches.</p>`;
+  if(n.includes("microwear"))
+    return `<p><strong>Relógio Microwear S10 Pro</strong></p>
+            <p>Smartwatch com múltiplas funções, incluindo monitoramento de saúde e notificações. Bateria durável e interface intuitiva.</p>`;
+  // Eletrodomésticos
+  if(n.includes("air fryer mondial"))
+    return `<p><strong>Air Fryer Mondial AF-35</strong></p>
+            <p>Prepare alimentos crocantes e saudáveis com tecnologia de circulação de ar quente. Capacidade de 3,5L, timer e ajustes de temperatura precisos.</p>`;
+  if(n.includes("panela elétrica philco"))
+    return `<p><strong>Panela Elétrica Philco 4L</strong></p>
+            <p>Panela elétrica prática com capacidade de 4 litros, ideal para cozinhar arroz, sopas e ensopados. Programas automáticos e desligamento seguro.</p>`;
+  if(n.includes("liquidificador arno"))
+    return `<p><strong>Liquidificador Arno Power Mix</strong></p>
+            <p>Liquidificador potente com lâminas de aço inox, ideal para sucos, vitaminas e sopas. Funções automáticas e fácil limpeza.</p>`;
+  if(n.includes("cafeteira expresso"))
+    return `<p><strong>Cafeteira Expresso Nespresso</strong></p>
+            <p>Prepare cafés gourmet em segundos. Sistema de cápsulas Nespresso, fácil de usar e design compacto para sua cozinha.</p>`;
+  if(n.includes("micro-ondas electrolux"))
+    return `<p><strong>Micro-ondas Electrolux 20L</strong></p>
+            <p>Micro-ondas prático com 20 litros de capacidade, funções automáticas e design moderno. Perfeito para aquecer e cozinhar rapidamente.</p>`;
+  if(n.includes("batedeira philco"))
+    return `<p><strong>Batedeira Philco Planetária</strong></p>
+            <p>Batedeira planetária potente com múltiplas velocidades e acessórios inclusos. Ideal para bolos, massas e receitas variadas.</p>`;
+  if(n.includes("sanduicheira mondial"))
+    return `<p><strong>Sanduicheira Mondial</strong></p>
+            <p>Prepare sanduíches e lanches rapidamente com placas antiaderentes. Compacta e fácil de guardar.</p>`;
+  if(n.includes("purificador"))
+    return `<p><strong>Purificador de Água Electrolux</strong></p>
+            <p>Purificador compacto com filtro avançado, garantindo água limpa e saborosa. Ideal para uso residencial ou escritório.</p>`;
+  // Default
+  return `<p><strong>Produto de alta qualidade</strong></p>
+          <p>Selecionado para garantir satisfação total, excelente acabamento e desempenho confiável.</p>`;
+}
+
+function toggleDescricao(){
+  const d=document.getElementById("textoDescricao");
+  const b=document.querySelector(".ver-mais");
+  d.classList.toggle("descricao-curta");
+  b.innerText=d.classList.contains("descricao-curta")
+    ?"Ver descrição completa ⌄":"Ver menos ⌃";
+}
+
+function adicionarCarrinho(){
+  let carrinho=JSON.parse(localStorage.getItem("carrinho"))||[];
+  carrinho.push({...produto,quantidade:1});
+  localStorage.setItem("carrinho",JSON.stringify(carrinho));
+  location.href="carrinho.html";
+}
+
+function comprarAgora(){
+  localStorage.setItem("carrinho",JSON.stringify([{...produto,quantidade:1}]));
+  location.href="checkout.html";
+}
+</script>
+
+</body>
+</html>

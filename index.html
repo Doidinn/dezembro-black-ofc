@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Black Natal</title>
+
+<meta name="description" content="Black Natal - Ofertas incríveis em eletrônicos, relógios e eletrodomésticos com entrega rápida e pagamento seguro.">
+<meta name="keywords" content="Black Natal, ofertas, eletrônicos, relógios, eletrodomésticos, promoção">
+<meta name="author" content="Black Natal">
+
+<style>
+:root{
+  --header-color:#d32f2f;
+  --bg-color:#ffffff;
+  --card-bg:#ffffff;
+  --text-color:#111827;
+  --text-secondary:#6b7280;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  font-family:Segoe UI,Arial,sans-serif;
+  background:var(--bg-color);
+  color:var(--text-color);
+}
+header{
+  background:var(--header-color);
+  padding:12px 20px;
+  border-radius:0 0 14px 14px;
+}
+.header-top{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+.logo{
+  font-size:36px;
+  font-weight:900;
+  color:#fff;
+}
+.cart{
+  background:none;
+  border:none;
+  font-size:22px;
+  color:#fff;
+  cursor:pointer;
+}
+.header-buttons{
+  margin-top:8px;
+  position:relative;
+}
+.btn-cat{
+  background:#fff;
+  color:#111827;
+  border:none;
+  padding:6px 14px;
+  border-radius:18px;
+  font-weight:600;
+  cursor:pointer;
+}
+.dropdown{
+  position:absolute;
+  top:36px;
+  left:0;
+  background:#fff;
+  border-radius:10px;
+  display:none;
+  flex-direction:column;
+  border:1px solid #e5e7eb;
+  z-index:10;
+}
+.dropdown button{
+  background:none;
+  border:none;
+  padding:10px 14px;
+  text-align:left;
+  cursor:pointer;
+}
+.dropdown button:hover{
+  background:#f3f4f6;
+}
+.categoria-ativa{
+  max-width:1100px;
+  margin:20px auto 0;
+  padding:0 20px;
+  font-size:15px;
+  font-weight:600;
+  color:#374151;
+}
+.banner-container{
+  max-width:1100px;
+  margin:20px auto;
+  overflow:hidden;
+  border-radius:14px;
+}
+.banner-slide{
+  display:flex;
+  transition:transform .5s ease;
+}
+.banner{
+  min-width:100%;
+  padding:30px 20px;
+  text-align:center;
+  color:#fff;
+}
+.banner1{background:linear-gradient(135deg,#d32f2f,#f44336);}
+.banner2{background:linear-gradient(135deg,#b71c1c,#f44336);}
+
+.produtos{
+  max-width:1100px;
+  margin:auto;
+  padding:20px;
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:20px;
+}
+@media(min-width:900px){
+  .produtos{grid-template-columns:repeat(4,1fr)}
+}
+.card{
+  background:#fff;
+  border-radius:12px;
+  padding:12px;
+  border:1px solid #e5e7eb;
+  cursor:pointer;
+  transition:.2s;
+}
+.card:hover{
+  transform:translateY(-4px);
+  box-shadow:0 8px 20px rgba(0,0,0,.08);
+}
+
+/* ✅ QUADRO DA IMAGEM – PROFISSIONAL (ÚNICA ALTERAÇÃO) */
+.img{
+  height:160px;
+  background:#f9fafb;
+  border-radius:12px;
+  border:1px solid #e5e7eb;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  margin-bottom:10px;
+  padding:12px;
+  box-shadow:
+    inset 0 0 0 1px #ffffff,
+    0 4px 10px rgba(0,0,0,.05);
+}
+.img img{
+  max-width:100%;
+  max-height:100%;
+  object-fit:contain;
+  display:block;
+}
+
+.card h4{font-size:15px;margin-bottom:4px;}
+.avaliacao{font-size:12px;color:#f59e0b;}
+.preco-riscado{font-size:12px;text-decoration:line-through;color:#9ca3af;}
+.preco{font-size:14px;font-weight:600;}
+footer{
+  background:#f3f4f6;
+  color:#6b7280;
+  text-align:center;
+  padding:14px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="header-top">
+    <div class="logo">Black Natal</div>
+    <button class="cart" onclick="location.href='carrinho.html'">🛒</button>
+  </div>
+
+  <div class="header-buttons">
+    <button class="btn-cat" onclick="toggleCat()">Categorias</button>
+    <div class="dropdown" id="cats">
+      <button onclick="filtrar('todos','Todos os produtos')">Todos</button>
+      <button onclick="filtrar('eletronicos','Eletrônicos')">Eletrônicos</button>
+      <button onclick="filtrar('relogios','Relógios')">Relógios</button>
+      <button onclick="filtrar('eletro','Eletrodomésticos')">Eletrodomésticos</button>
+    </div>
+  </div>
+</header>
+
+<div class="banner-container">
+  <div class="banner-slide" id="bannerSlide">
+    <div class="banner banner1">
+      <h2>Bem-vindos ao Ofertas Black Natal</h2>
+      <p>Entrega rápida • Pagamento seguro • Ofertas especiais</p>
+    </div>
+    <div class="banner banner2">
+      <h2>Neste Natal tudo o que você quer, <strong>Chega</strong></h2>
+      <p>🚛 Envios Grátis e rápidos</p>
+    </div>
+  </div>
+</div>
+
+<div class="categoria-ativa" id="categoriaAtiva">
+  Categoria: Todos os produtos
+</div>
+
+<section class="produtos" id="lista"></section>
+
+<footer>© 2025 Black Natal</footer>
+
+<script>
+const produtos = [
+  {id:1, cat:'eletronicos', nome:'Apple iPhone 16 128GB', preco:4499, preco_r:4999, img:'./img/iphone16.jpg', avaliacao:4.9},
+  {id:2, cat:'eletronicos', nome:'Apple iPhone 16 Pro', preco:7999, preco_r:8499, img:'./img/iphone16pro.jpg', avaliacao:4.9},
+  {id:3, cat:'eletronicos', nome:'Samsung Galaxy S25 Ultra', preco:6999, preco_r:7499, img:'./img/galaxy-s25-ultra.jpg', avaliacao:4.8},
+  {id:4, cat:'eletronicos', nome:'Google Pixel 9 Pro XL', preco:5299, img:'./img/pixel-9-pro.jpg', avaliacao:4.7},
+  {id:5, cat:'eletronicos', nome:'OPPO Reno 14 5G', preco:4999, img:'./img/oppo-reno-14.jpg', avaliacao:4.6},
+
+  {id:6, cat:'audio', nome:'AirPods Pro 2', preco:1899, preco_r:2199, img:'./img/airpods-pro-2.jpg', avaliacao:4.9},
+  {id:7, cat:'audio', nome:'Sony WF-1000XM5', preco:1499, img:'./img/sony-xm5.jpg', avaliacao:4.8},
+  {id:8, cat:'audio', nome:'TAGRY Bluetooth', preco:199, img:'./img/tagry.jpg', avaliacao:4.5},
+  {id:9, cat:'audio', nome:'bmani Ear Buds', preco:149, img:'./img/bmani.jpg', avaliacao:4.5},
+  {id:10, cat:'acessorios', nome:'Anker Power Bank', preco:179, img:'./img/powerbank-anker.jpg', avaliacao:4.6},
+
+  {id:11, cat:'relogios', nome:'Apple Watch Series 10', preco:2299, preco_r:2599, img:'./img/apple-watch-10.jpg', avaliacao:4.9},
+  {id:12, cat:'relogios', nome:'Galaxy Watch 7', preco:1799, img:'./img/galaxy-watch-7.jpg', avaliacao:4.8},
+  {id:13, cat:'relogios', nome:'Pixel Watch 3', preco:1599, img:'./img/pixel-watch-3.jpg', avaliacao:4.7},
+  {id:14, cat:'relogios', nome:'Haylou Solar Pro', preco:300, preco_r:349, img:'./img/haylou-solar-pro.jpg', avaliacao:4.6},
+  {id:15, cat:'relogios', nome:'Microwear S10 Pro', preco:208, img:'./img/microwear-s10.jpg', avaliacao:4.5},
+
+  {id:16, cat:'tv', nome:'Samsung Neo QLED 55"', preco:5999, img:'./img/tv-samsung-55.jpg', avaliacao:4.9},
+  {id:17, cat:'tv', nome:'Redmi Fire TV 4K', preco:2199, img:'./img/fire-tv-4k.jpg', avaliacao:4.7},
+
+  {id:18, cat:'smart-home', nome:'Ring Doorbell Pro 2', preco:899, img:'./img/ring-doorbell.jpg', avaliacao:4.6},
+  {id:19, cat:'smart-home', nome:'TP-Link Deco X50', preco:629, img:'./img/deco-x50.jpg', avaliacao:4.5},
+  {id:20, cat:'smart-home', nome:'Echo Dot 4ª', preco:279, preco_r:349, img:'./img/echo-dot.jpg', avaliacao:4.7},
+
+  {id:21, cat:'games', nome:'Nintendo Switch 2', preco:2899, img:'./img/nintendo-switch-2.jpg', avaliacao:4.9},
+  {id:22, cat:'acessorios', nome:'Controle Easysmx', preco:184.99, img:'./img/controle-easysmx.jpg', avaliacao:4.6},
+  {id:23, cat:'acessorios', nome:'Powerbank Transmissor', preco:67.99, img:'./img/powerbank-transmissor.jpg', avaliacao:4.5},
+  {id:24, cat:'smart-home', nome:'Alexa Echo Pop', preco:135.59, img:'./img/echo-pop.jpg', avaliacao:4.6},
+  {id:25, cat:'audio', nome:'JBL EON One MK2', preco:8999, img:'./img/jbl-eon.jpg', avaliacao:4.8},
+
+  {id:26, cat:'eletro', nome:'Air Fryer Mondial', preco:349.90, img:'./img/airfryer-mondial.jpg', avaliacao:4.7},
+  {id:27, cat:'eletro', nome:'Panela Elétrica Philco', preco:179.90, img:'./img/panela-philco.jpg', avaliacao:4.6},
+  {id:28, cat:'eletro', nome:'Liquidificador Arno', preco:249.90, img:'./img/liquidificador-arno.jpg', avaliacao:4.5},
+  {id:29, cat:'eletro', nome:'Cafeteira Nespresso', preco:699.90, img:'./img/nespresso.jpg', avaliacao:4.8},
+  {id:30, cat:'eletro', nome:'Micro-ondas Electrolux', preco:499.90, img:'./img/microondas-electrolux.jpg', avaliacao:4.6}
+  ,
+{id:31, cat:'eletronicos', nome:'Xiaomi 14 Ultra', preco:6499, preco_r:6999, img:'./img/xiaomi-14-ultra.jpg', avaliacao:4.8},
+{id:32, cat:'eletronicos', nome:'Samsung Galaxy A55 5G', preco:1899, img:'./img/galaxy-a55.jpg', avaliacao:4.7},
+{id:33, cat:'eletronicos', nome:'Motorola Edge 50 Pro', preco:3499, img:'./img/edge-50-pro.jpg', avaliacao:4.7},
+{id:34, cat:'eletronicos', nome:'iPhone 15 128GB', preco:3899, img:'./img/iphone15.jpg', avaliacao:4.8},
+{id:35, cat:'eletronicos', nome:'Redmi Note 13 Pro', preco:1599, img:'./img/redmi-note-13.jpg', avaliacao:4.6},
+
+{id:36, cat:'relogios', nome:'Amazfit GTR 4', preco:999, img:'./img/amazfit-gtr4.jpg', avaliacao:4.7},
+{id:37, cat:'relogios', nome:'Huawei Watch GT 4', preco:1399, img:'./img/huawei-gt4.jpg', avaliacao:4.8},
+{id:38, cat:'relogios', nome:'Samsung Watch FE', preco:1199, img:'./img/watch-fe.jpg', avaliacao:4.6},
+{id:39, cat:'relogios', nome:'Haylou RS4 Plus', preco:249, img:'./img/haylou-rs4.jpg', avaliacao:4.5},
+{id:40, cat:'relogios', nome:'Xiaomi Mi Band 8 Pro', preco:399, img:'./img/mi-band-8-pro.jpg', avaliacao:4.7},
+
+{id:41, cat:'audio', nome:'JBL Tune 770NC', preco:499, img:'./img/jbl-770nc.jpg', avaliacao:4.6},
+{id:42, cat:'audio', nome:'Edifier W820NB Plus', preco:349, img:'./img/edifier-w820.jpg', avaliacao:4.7},
+{id:43, cat:'audio', nome:'Soundcore Q30', preco:379, img:'./img/soundcore-q30.jpg', avaliacao:4.6},
+{id:44, cat:'audio', nome:'JBL Flip 6', preco:699, img:'./img/jbl-flip-6.jpg', avaliacao:4.8},
+{id:45, cat:'audio', nome:'Sony SRS-XE200', preco:599, img:'./img/sony-xe200.jpg', avaliacao:4.7},
+
+{id:46, cat:'eletro', nome:'Geladeira Consul Frost Free', preco:2499, img:'./img/geladeira-consul.jpg', avaliacao:4.7},
+{id:47, cat:'eletro', nome:'Máquina de Lavar Brastemp', preco:2799, img:'./img/lavadora-brastemp.jpg', avaliacao:4.8},
+{id:48, cat:'eletro', nome:'Forno Elétrico Philco', preco:499, img:'./img/forno-philco.jpg', avaliacao:4.6},
+{id:49, cat:'eletro', nome:'Cooktop 5 bocas Itatiaia', preco:649, img:'./img/cooktop-itatiaia.jpg', avaliacao:4.5},
+{id:50, cat:'eletro', nome:'Aspirador Electrolux', preco:599, img:'./img/aspirador-electrolux.jpg', avaliacao:4.6},
+
+{id:51, cat:'games', nome:'PlayStation 5 Slim', preco:3799, img:'./img/ps5-slim.jpg', avaliacao:4.9},
+{id:52, cat:'games', nome:'Xbox Series X', preco:3699, img:'./img/xbox-series-x.jpg', avaliacao:4.9},
+{id:53, cat:'games', nome:'Controle DualSense', preco:399, img:'./img/dualsense.jpg', avaliacao:4.8},
+{id:54, cat:'games', nome:'Headset Gamer HyperX', preco:349, img:'./img/hyperx-headset.jpg', avaliacao:4.7},
+{id:55, cat:'games', nome:'Cadeira Gamer ThunderX3', preco:1299, img:'./img/cadeira-gamer.jpg', avaliacao:4.6},
+
+{id:56, cat:'smart-home', nome:'Lâmpada Inteligente Positivo', preco:79, img:'./img/lampada-inteligente.jpg', avaliacao:4.5},
+{id:57, cat:'smart-home', nome:'Fechadura Digital Intelbras', preco:899, img:'./img/fechadura-intelbras.jpg', avaliacao:4.7},
+{id:58, cat:'smart-home', nome:'Câmera Wi-Fi TP-Link', preco:229, img:'./img/camera-tplink.jpg', avaliacao:4.6},
+{id:59, cat:'smart-home', nome:'Tomada Inteligente Steck', preco:99, img:'./img/tomada-inteligente.jpg', avaliacao:4.5},
+{id:60, cat:'smart-home', nome:'Sensor de Movimento Tuya', preco:89, img:'./img/sensor-tuya.jpg', avaliacao:4.4}
+];
+
+function render(lista){
+  const el=document.getElementById('lista');
+  el.innerHTML='';
+  lista.forEach(p=>{
+    el.innerHTML+=`
+      <div class="card" onclick="abrirProduto(${p.id})">
+        <div class="img"><img src="${p.img}" alt="${p.nome}"></div>
+        <h4>${p.nome}</h4>
+        <div class="avaliacao">⭐ ${p.avaliacao}</div>
+        ${p.preco_r ? `<div class="preco-riscado">${p.preco_r.toLocaleString('pt-BR',{style:'currency',currency:'BRL'})}</div>` : ''}
+        <div class="preco">${p.preco.toLocaleString('pt-BR',{style:'currency',currency:'BRL'})}</div>
+      </div>`;
+  });
+}
+
+function filtrar(cat,titulo){
+  document.getElementById('categoriaAtiva').innerText='Categoria: '+titulo;
+  render(cat==='todos'?produtos:produtos.filter(p=>p.cat===cat));
+}
+
+function toggleCat(){
+  const d=document.getElementById('cats');
+  d.style.display=d.style.display==='flex'?'none':'flex';
+}
+
+function abrirProduto(id){
+  localStorage.setItem('produtoSelecionado',JSON.stringify(produtos.find(p=>p.id===id)));
+  location.href='produto.html';
+}
+
+filtrar('todos','Todos os produtos');
+
+let i=0;
+setInterval(()=>{
+  document.getElementById('bannerSlide').style.transform=`translateX(-${(++i%2)*100}%)`;
+},5000);
+</script>
+
+</body>
+</html>
